@@ -1,0 +1,112 @@
+
+
+.room .page-wrapper {
+ display: flex;
+ justify-content: center;
+ border: 2px solid black;
+  padding: 20px;
+
+}
+
+.room .info{
+  color: rgb(239, 94, 94)
+}
+.room .doctor-container {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  max-width: 1000px;
+ 
+}
+
+.room .form-container,
+.image-container {
+  flex: 1 1 300px;
+  padding: 20px;
+  border-radius: 8px;
+  min-width: 280px;
+}
+
+.room .form-container {
+  background: #fff;
+  max-width: 420px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.1);
+}
+
+.room .image-container {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  color: white;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+    max-width: 420px;
+
+}
+
+.room .image-upload {
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 2px dashed #fff;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 240px;
+}
+
+.room .image-upload i {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.room .image-upload-label {
+  cursor: pointer;
+  color: #ffffff;
+  text-decoration: underline;
+  font-size: 12px;
+}
+
+.room select,[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="password"] {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #e9ecef;
+}
+
+.room button {
+  background-color: #e74c3c;
+  border: none;
+  padding: 10px 24px;
+  color: white;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.room button:hover {
+  background-color: #c0392b;
+}
+
+.room .img img{
+  width: 120px;
+  height: 120px;
+}
+
+.room img[alt]{
+  border: none;
+}
+@media (max-width: 768px) {
+  .room .page-wrapper {
+    margin-left: 0;
+  }
+
+  .room .doctor-container {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+  }
+}

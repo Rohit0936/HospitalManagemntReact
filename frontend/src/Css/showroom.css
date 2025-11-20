@@ -1,0 +1,38 @@
+.showroom .page-wrapper {
+  padding: 20px;
+}
+
+.showroom .page-wrapper nav{
+    margin-bottom: 20px;
+}
+.showroom #btn a {
+  margin: 5px;
+
+}
+
+.showroom .room-icon {
+  font-size: 40px;
+  color: #007bff;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+  .showroom .page-wrapper {
+    margin-left: 0;
+    padding: 0px;
+  }
+}
+
+@media (max-width: 576px) {
+  .showroom #navbar {
+    margin-top: 30px;
+  }
+  .showroom #btn {
+    flex-direction: column;
+    align-items: center;
+    padding-left: 10px;
+  }
+  .showroom #btn a {
+    width: 80%;
+  }
+}

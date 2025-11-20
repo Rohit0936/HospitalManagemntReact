@@ -1,0 +1,91 @@
+--------------------------------------Add User and Admin ---------------------------------------------------
+create procedure regdata(email varchar(100),password varchar(100),name varchar(100),contact varchar(100),specialization varchar(100),experience varchar(100),image varchar(100),role varchar(100),aid int,shift varchar(100))
+     begin
+     declare uid int;
+     if role != 'Nurse' then
+     insert into user values('0',email,password,contact,role);
+     select last_insert_id() into uid;
+     end if;
+     if role='Admin' then
+     insert into admin values('0',name,email,image,uid);
+     end if;
+     if role='Doctor' then
+     insert into doctor values('0',name,email,specialization,experience,image,uid,aid);
+     end if;
+     if role='Reception' then
+     insert into reception values('0',name,email,uid,aid,image);
+     end if;
+     if role='Nurse' then
+     insert into nurse values('0',name,email,contact,shift,image,aid);
+     end if;
+     end//
+
+-------------------------------------Get data all --------------------------------------------------------------
+     create procedure getdata(role varchar(100),admin int)
+        begin
+        if role='doctor' then
+    select d.did,d.name,d.email,d.specialization,d.experience,d.image,u.contact,u.uid,a.aid from user u inner join doctor d on d.uid=u.uid inner join admin a on a.aid=d.aid where u.role=role && d.aid=admin;
+        end if;
+      if role='reception' then
+      select r.rid,r.name,r.email,u.uid,aid,r.image,u.contact from user u inner join reception r on u.uid=r.uid where u.role=role && r.aid=admin;
+        end if;
+      if role='nurse' then
+      select *from nurse where aid=admin;
+      end if;
+        end //
+
+
+-------------------------------------update data  --------------------------------------------------------------
+
+CREATE PROCEDURE updatedata (
+    IN p_uid INT,
+    IN p_name VARCHAR(100),
+    IN p_contact VARCHAR(10),
+    IN p_email VARCHAR(100),
+    IN p_role VARCHAR(50),
+    IN p_shift VARCHAR(40),
+    IN p_specialization VARCHAR(100),
+    IN p_experience INT
+)
+BEGIN
+    IF p_role = 'doctor' THEN
+        UPDATE user 
+        SET username = p_email, contact = p_contact 
+        WHERE uid = p_uid;
+
+        UPDATE doctor 
+        SET name = p_name, email = p_email, 
+            specialization = p_specialization, experience = p_experience 
+        WHERE uid = p_uid;
+    END IF;
+
+    IF p_role = 'reception' THEN
+        UPDATE user 
+        SET username = p_email, contact = p_contact 
+        WHERE uid = p_uid;
+
+        UPDATE reception 
+        SET name = p_name, email = p_email 
+        WHERE uid = p_uid;
+    END IF;
+    
+    if p_role = 'nurse' then
+    update nurse set name=p_name,email=p_email,contact=p_contact,shift=p_shift where nid=p_uid;
+    end if;
+END //
+
+
+-------------------------------------login data  --------------------------------------------------------------
+
+create procedure login(lusername varchar(100))
+     begin
+     if (select role from user where username=lusername)='Admin' then
+     select name,image,username,user_password,role,aid from admin a inner join user u on u.uid=a.uid where u.username=lusername;
+     end if;
+     if (select role from user where username=lusername)='Doctor' then
+     select d.did,d.name,d.email,d.specialization,d.experience,d.image,u.contact,u.uid,a.aid,u.role,u.user_password from user u inner join doctor d on d.uid=u.uid inner join admin a on a.aid=d.aid where d.email=lusername;
+     end if;
+     if (select role from user where username=lusername)='Reception' then
+     select r.rid,r.name,r.email,u.uid,aid,r.image,u.contact,u.role,u.user_password from user u inner join reception r on u.uid=r.uid where u.username=lusername;
+     end if;
+     end //
